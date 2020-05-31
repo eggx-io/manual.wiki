@@ -50,8 +50,11 @@ These options can be provided as part of your requests:
 - skip
   - type: `integer`
   - see: [mongoose skip](https://mongoosejs.com/docs/api.html#query_Query-skip)
+- limit
+  - type: `integer`
+  - see: [mongoose limit](https://mongoosejs.com/docs/api.html#query_Query-limit)
 
-### /open/fetch
+### GET /open/fetch
 
 This entrypoint is for retrieving individual documents using [ObjectIds](https://docs.mongodb.com/manual/reference/method/ObjectId).
 
