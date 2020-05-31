@@ -8,7 +8,7 @@ To connect to the API, you will need at least 1 of the following:
 
 - a server with an assigned machine-to-machine API key
 - Both of the following:
-  1. your eggX ID
+  1. your [eggX ID](https://github.com/eggx-io/manual#eggx-id)
   2. a browser capable of storing cookies
 
 ### Obtaining an API key
@@ -37,17 +37,159 @@ If your request is accepted, you will be given an API key that is tied to your e
 
 ## API Reference
 
+### Options
+
+These options can be provided as part of your requests:
+
+- populate
+  - type: `object`
+  - see: [mongoose populate](https://mongoosejs.com/docs/populate.html)
+- sort
+  - type: `object`
+  - see: [mongoose sort](https://mongoosejs.com/docs/api.html#query_Query-sort)
+- skip
+  - type: `integer`
+  - see: [mongoose skip](https://mongoosejs.com/docs/api.html#query_Query-skip)
+
 ### /open/fetch
 
 This entrypoint is for retrieving individual documents using [ObjectIds](https://docs.mongodb.com/manual/reference/method/ObjectId).
 
 | endpoint | resource | description |
 |----------|----------|-------------|
-| `/domain/:id` | Domain | [Domains](https://github.com/eggx-io/manual#project-domains) are used in projects to categorize them |
-| `/draft/:id` |
-| `/event/:id` |
-| `/group/:id` |
-| `/draft/:id` |
-| `/draft/:id` |
+| `/domain/:id` | [Domain](https://github.com/eggx-io/manual#project-domains) | Used in projects to categorize them |
+| `/draft/:id` | Draft | Drafts are a set of eggX members who joined at the same time |
+| `/event/:id` | Event | Physical/digital event to be hosted |
+| `/group/:id` | Group | Collection of people (inc. staff) |
+| `/person/:id` | Person | A human (much data here will be redacted) |
+| `/post/:id` | Post | An article post |
+| `/project/:id` | [Project](https://github.com/eggx-io/manual#projects) | A team's project |
+| `/tag/:id` | Tag | Identifier used to categorize resources |
+| `/team/:id` | Team | A team of people |
 
+### /open/search
 
+This entrypoint is for searching for collections of documents.
+
+#### GET /domains
+
+Resource: Domain
+Min num parameters: 0
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+- externalUrl
+  - type: `string`
+  - matching: exact
+
+#### GET /drafts
+
+Resource: Draft
+Min num parameters: 1
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+- start
+  - type: `integer` >= 0
+  - matching: draft start >=
+- end
+  - type: `integer` >= 0
+  - matching: draft end <=
+
+#### GET /events
+
+Resource: Event
+Min num parameters: 1
+Query parameters:
+- title
+  - type: `string`
+  - matching: beginning of word
+- schedule.start
+  - type: `integer` >= 0
+  - matching: event start >=
+- schedule.end
+  - type: `integer` >= 0
+  - matching: event end <=
+- people.author
+  - type: `ObjectId`
+- people.hosts
+  - type: `[ObjectId]`
+  - matching: contains all
+- people.invitees
+  - type: `[ObjectId]`
+  - matching: contains all
+
+#### GET /groups
+
+Resource: Group
+Min num parameters: 0
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+- people
+  - type: `[ObjectId]`
+  - matching: contains all
+
+#### GET /people
+
+Resource: Person
+Min num parameters: 0
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+
+#### GET /posts
+
+Resource: Post
+Min num parameters: 0
+Query parameters:
+- title
+  - type: `string`
+  - matching: beginning of word
+- author
+  - type: `ObjectId`
+
+#### GET /projects
+
+Resource: Project
+Min num parameters: 1
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+- domain
+  - type: `string`
+  - matching: exact
+- team
+  - type: `ObjectId`
+
+#### GET /tags
+
+Resource: Tag
+Min num parameters: 0
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+- domain
+  - type: `ObjectId`
+
+#### GET /teams
+
+Resource: Team
+Min num parameters: 1
+Query parameters:
+- name
+  - type: `string`
+  - matching: beginning of word
+- draft
+  - type: `ObjectId`
+- members
+  - type: `[ObjectId]`
+  - matching: contains all
+- mentor
+  - type: `ObjectId`
